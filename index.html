@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ Yếu 12A8 - K Hiền</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
+
+    <style>
+        /* Tông tím oải hương - xanh pastel nhẹ nhàng như giai điệu chill của K Hiền */
+        body {
+            font-family: 'Quicksand', Arial, sans-serif;
+            background: linear-gradient(180deg, #f7f4ff 0%, #eef6ff 55%, #f6f3ff 100%);
+            color: #2d2647;
+            margin: 0;
+            padding: 0;
+            line-height: 1.65;
+        }
+
+        /* Phần đầu trang, không có hộp loa phát âm thanh */
+        header {
+            background: linear-gradient(135deg, #6d52d4 0%, #8b6ce6 55%, #a188f0 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 34px 16px;
+            border-bottom: 4px solid #e06d9f;
+        }
+
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.35em;
+            font-weight: 400;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            text-shadow: 1px 2px 6px rgba(45, 38, 71, 0.25);
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1em;
+            font-weight: 600;
+            color: #f4efff;
+        }
+
+        /* Thanh điều hướng 5 phần */
+        nav {
+            background: linear-gradient(90deg, #ebe5ff 0%, #e1ecff 50%, #ebe5ff 100%);
+            text-align: center;
+            padding: 10px 8px;
+            border-bottom: 2px solid #c8bbf0;
+        }
+
+        nav a {
+            color: #43328a;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 0 10px;
+            display: inline-block;
+            padding: 4px 8px;
+        }
+
+        nav a:hover {
+            color: #e06d9f;
+            text-decoration: underline;
+        }
+
+        /* Nhãn dán emote xoay nghiêng nhẹ nhàng */
+        .emote-nghieng-trai {
+            display: inline-block;
+            transform: rotate(-8deg);
+            margin-right: 4px;
+        }
+
+        .emote-nghieng-phai {
+            display: inline-block;
+            transform: rotate(8deg);
+            margin-left: 4px;
+        }
+
+        .nhan-dan-goc {
+            float: right;
+            background-color: #f3effd;
+            border: 1.5px dashed #8b6ce6;
+            color: #5b3cc4;
+            font-size: 0.85em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 14px;
+            transform: rotate(4deg);
+        }
+
+        /* Khung nội dung chính */
+        main {
+            max-width: 960px;
+            margin: 22px auto;
+            padding: 0 16px;
+        }
+
+        section {
+            background-color: #ffffff;
+            border: 1.5px solid #c8bbf0;
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            color: #5b3cc4;
+            border-bottom: 2px solid #e4dcfb;
+            padding-bottom: 6px;
+            margin-top: 0;
+            font-size: 1.55em;
+        }
+
+        h3 {
+            color: #43328a;
+            margin-bottom: 8px;
+            font-size: 1.12em;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        /* Bảng thông tin cá nhân chuẩn Tin học 12 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background-color: #ffffff;
+            border-color: #b7a6ea;
+        }
+
+        th {
+            background-color: #6d52d4;
+            color: #ffffff;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f3effd;
+        }
+
+        td {
+            color: #2d2647;
+        }
+
+        /* Liên kết Facebook */
+        a.ext-link {
+            color: #5b3cc4;
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        a.ext-link:hover {
+            color: #e06d9f;
+        }
+
+        /* Góc lưu giữ hình ảnh kỷ niệm */
+        .gallery-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .photo-item {
+            width: 300px;
+            background: linear-gradient(180deg, #ffffff 0%, #f3effd 100%);
+            border: 1.5px solid #c8bbf0;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .photo-item img {
+            display: block;
+            width: 300px;
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 1px solid #b7a6ea;
+            border-radius: 6px;
+            margin: 0 auto 8px auto;
+            background-color: #f7f4ff;
+        }
+
+        .photo-item p {
+            margin: 0 0 8px 0;
+            font-size: 0.94em;
+            color: #43328a;
+            font-weight: 700;
+        }
+
+        .photo-item input[type="file"] {
+            width: 100%;
+            font-size: 0.85em;
+            color: #2d2647;
+            background-color: #ffffff;
+            border: 1px dashed #8b6ce6;
+            padding: 5px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        /* Phần 5: Viết Lưu Bút 12A8 */
+        .goi-y-luu-but {
+            background-color: #f3effd;
+            border-left: 4px solid #e06d9f;
+            border-top: 1px solid #c8bbf0;
+            border-right: 1px solid #c8bbf0;
+            border-bottom: 1px solid #c8bbf0;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 0.93em;
+        }
+
+        .goi-y-luu-but ul {
+            margin: 6px 0 0 0;
+            padding-left: 20px;
+        }
+
+        form p {
+            margin-bottom: 12px;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            max-width: 520px;
+            padding: 8px 10px;
+            border: 1.5px solid #b7a6ea;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.96em;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            color: #2d2647;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(135deg, #6d52d4 0%, #8b6ce6 100%);
+            color: #ffffff;
+            border: 1.5px solid #e06d9f;
+            padding: 9px 18px;
+            font-family: inherit;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(135deg, #5b3cc4 0%, #7657d6 100%);
+        }
+
+        input[type="reset"] {
+            background-color: #f3effd;
+            color: #43328a;
+            border: 1.5px solid #b7a6ea;
+            padding: 9px 16px;
+            font-family: inherit;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        #thong-bao-luu-but {
+            margin-top: 10px;
+            font-weight: 700;
+            color: #c93b78;
+        }
+
+        #danh-sach-luu-but {
+            margin-top: 14px;
+        }
+
+        .muc-luu-but {
+            padding: 11px 14px;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #ffffff 0%, #f3effd 100%);
+            border-left: 4px solid #8b6ce6;
+            border-top: 1px solid #c8bbf0;
+            border-right: 1px solid #c8bbf0;
+            border-bottom: 1px solid #c8bbf0;
+            border-radius: 6px;
+        }
+
+        /* Chân trang */
+        footer {
+            background: linear-gradient(135deg, #6d52d4 0%, #8b6ce6 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 18px;
+            border-top: 4px solid #e06d9f;
+            margin-top: 28px;
+            font-size: 0.95em;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .nhan-dan-goc {
+                float: none;
+                display: inline-block;
+                margin-bottom: 8px;
+            }
+            header h1 {
+                font-size: 1.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Phần đầu trang (không có hộp loa) -->
+    <header id="gioi-thieu">
+        <h1><span class="emote-nghieng-trai">🎧</span> Kỷ Yếu 12A8 - K Hiền <span class="emote-nghieng-phai">🎵</span></h1>
+        <p>Giai điệu tuổi học trò lớp 12A8 • Đeo tai nghe chill nhẹ, vững bước khối C03 (Toán – Văn – Sử).</p>
+    </header>
+
+    <!-- Thanh điều hướng 5 phần -->
+    <nav>
+        <a href="#gioi-thieu">1. Giới thiệu</a>
+        <a href="#nghe-nhac-c03">2. Âm nhạc &amp; Khối C03</a>
+        <a href="#goc-anh">3. Góc ảnh 12A8</a>
+        <a href="#ket-noi">4. Kết nối</a>
+        <a href="#luu-but">5. Viết lưu bút</a>
+    </nav>
+
+    <main>
+        <!-- Phần 1: Giới thiệu bản thân & Bảng thông tin cá nhân -->
+        <section>
+            <span class="nhan-dan-goc">💿 Track 01 • 12A8</span>
+            <h2><span class="emote-nghieng-trai">✨</span> 1. Giới Thiệu Bản Thân</h2>
+            <p>Chào thầy cô và các bạn 12A8! Mình là K Hiền. Với mình, những tháng ngày cuối cấp giống như một bản nhạc có đủ nốt trầm tư của bài vở và những đoạn điệp khúc rộn ràng tiếng cười cùng lớp. Mỗi khi đeo tai nghe bật một giai điệu nhẹ nhàng, đầu óc mình lại dịu xuống để tiếp tục hành trình chinh phục khối C03 (Toán – Ngữ văn – Lịch sử).</p>
+
+            <table border="1" cellpadding="10" cellspacing="0">
+                <tr>
+                    <th>Mục thông tin</th>
+                    <th>Nội dung chi tiết</th>
+                </tr>
+                <tr>
+                    <td>Họ tên</td>
+                    <td>K Hiền</td>
+                </tr>
+                <tr>
+                    <td>Ngày sinh</td>
+                    <td>06/0/2009</td>
+                </tr>
+                <tr>
+                    <td>Lớp</td>
+                    <td>12A8</td>
+                </tr>
+                <tr>
+                    <td>Khối thi</td>
+                    <td>C03 (Toán – Văn – Sử)</td>
+                </tr>
+                <tr>
+                    <td>Sở thích nổi bật</td>
+                    <td>Nghe nhạc &amp; lưu giữ kỷ niệm</td>
+                </tr>
+                <tr>
+                    <td>Châm ngôn yêu thích</td>
+                    <td>"Giữ nhịp bình yên trong tâm trí, từng bước chạm tới điều mình mong muốn."</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Phần 2: Sở thích nghe nhạc & Hành trình ôn thi khối C03 -->
+        <section id="nghe-nhac-c03">
+            <span class="nhan-dan-goc">🎶 Playlist C03</span>
+            <h2><span class="emote-nghieng-phai">🎧</span> 2. Sở Thích Nghe Nhạc &amp; Hành Trình Ôn Thi Khối C03</h2>
+            <p>Âm nhạc và ba môn Toán – Ngữ văn – Lịch sử tưởng chừng khác nhịp nhưng lại bổ trợ cho mình rất nhiều mỗi ngày:</p>
+
+            <h3><span class="emote-nghieng-trai">🎵</span> Gu âm nhạc &amp; khoảnh khắc bên tai nghe ở 12A8:</h3>
+            <ul>
+                <li>Thích nghe những bản nhạc nhẹ nhàng, giai điệu chill êm dịu lúc thư giãn hoặc ngồi vào bàn học buổi tối.</li>
+                <li>Hay để ý những câu hát có ca từ ý nghĩa, xem đó như lời động viên nhỏ mỗi khi gặp đề khó.</li>
+                <li>Nhớ những giờ ra chơi chia sẻ một bên tai nghe cùng bạn bè lớp 12A8 và trò chuyện rôm rả.</li>
+            </ul>
+
+            <h3><span class="emote-nghieng-phai">💿</span> Mục tiêu chinh phục khối C03 (Toán – Ngữ văn – Lịch sử):</h3>
+            <ol>
+                <li>Rèn tư duy mạch lạc, cẩn thận từng bước giải ở môn Toán.</li>
+                <li>Nuôi dưỡng cảm xúc và cách diễn đạt sâu lắng trong từng bài viết Ngữ văn.</li>
+                <li>Ghi nhớ mốc thời gian, câu chuyện lịch sử bằng sơ đồ gọn gàng để tự tin bước vào kỳ thi THPT.</li>
+            </ol>
+        </section>
+
+        <!-- Phần 3: Góc lưu giữ hình ảnh kỷ niệm 12A8 -->
+        <section id="goc-anh">
+            <span class="nhan-dan-goc">📸 Album 12A8</span>
+            <h2><span class="emote-nghieng-trai">🎶</span> 3. Góc Lưu Giữ Hình Ảnh Kỷ Niệm 12A8</h2>
+            <p>Chọn ảnh trực tiếp từ máy tính hoặc điện thoại để xem trước ngay trong từng khung kỷ niệm bên dưới:</p>
+
+            <div class="gallery-row">
+                <div class="photo-item">
+                    <img id="anh-hien-1" width="300" alt="Khoảnh khắc lớp 12A8" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23efeaff'/%3E%3Ccircle cx='150' cy='85' r='36' fill='%238b6ce6' opacity='0.22'/%3E%3Ctext x='150' y='93' font-size='28' text-anchor='middle' fill='%235b3cc4'%3E%F0%9F%8E%A7%3C/text%3E%3Ctext x='150' y='140' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle' fill='%2343328a'%3EK%E1%BB%B7%20ni%E1%BB%87m%20t%E1%BA%ADp%20th%E1%BB%83%2012A8%3C/text%3E%3C/svg%3E">
+                    <p><span class="emote-nghieng-trai">✨</span> 1. Khoảnh khắc tập thể 12A8</p>
+                    <input type="file" accept="image/*" onchange="chonAnhCucBo(this, 'anh-hien-1')">
+                </div>
+
+                <div class="photo-item">
+                    <img id="anh-hien-2" width="300" alt="Góc nghe nhạc chill" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23e8f2ff'/%3E%3Ccircle cx='150' cy='85' r='36' fill='%23e06d9f' opacity='0.22'/%3E%3Ctext x='150' y='93' font-size='28' text-anchor='middle' fill='%235b3cc4'%3E%F0%9F%92%BF%3C/text%3E%3Ctext x='150' y='140' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle' fill='%2343328a'%3EGiai%20%C4%91i%E1%BB%87u%20chill%20m%E1%BB%97i%20ng%C3%A0y%3C/text%3E%3C/svg%3E">
+                    <p><span class="emote-nghieng-phai">💿</span> 2. Góc nghe nhạc thư giãn</p>
+                    <input type="file" accept="image/*" onchange="chonAnhCucBo(this, 'anh-hien-2')">
+                </div>
+
+                <div class="photo-item">
+                    <img id="anh-hien-3" width="300" alt="Ôn luyện khối C03" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23f5eeff'/%3E%3Ccircle cx='150' cy='85' r='36' fill='%236d52d4' opacity='0.22'/%3E%3Ctext x='150' y='93' font-size='28' text-anchor='middle' fill='%235b3cc4'%3E%F0%9F%8E%B5%3C/text%3E%3Ctext x='150' y='140' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle' fill='%2343328a'%3EH%C3%A0nh%20tr%C3%ACnh%20kh%E1%BB%91i%20C03%3C/text%3E%3C/svg%3E">
+                    <p><span class="emote-nghieng-trai">🎵</span> 3. Hành trình ôn thi khối C03</p>
+                    <input type="file" accept="image/*" onchange="chonAnhCucBo(this, 'anh-hien-3')">
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 4: Kết nối với K Hiền -->
+        <section id="ket-noi">
+            <span class="nhan-dan-goc">💌 Kết nối</span>
+            <h2><span class="emote-nghieng-phai">✨</span> 4. Kết Nối Với K Hiền</h2>
+            <p>Hai trang Facebook cá nhân của mình để bạn bè giữ liên lạc sau khi ra trường (mở ở tab mới):</p>
+
+            <ul>
+                <li>
+                    Trang Facebook chính (Nguyễn Hiền):
+                    <a class="ext-link" href="https://www.facebook.com/hi.enn.750142" target="_blank">https://www.facebook.com/hi.enn.750142</a>
+                </li>
+                <li>
+                    Trang Facebook phụ lưu kỷ niệm:
+                    <a class="ext-link" href="https://www.facebook.com/kaa.biuu" target="_blank">https://www.facebook.com/kaa.biuu</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Phần 5: Viết Lưu Bút 12A8 -->
+        <section id="luu-but">
+            <span class="nhan-dan-goc">🎶 Lưu bút</span>
+            <h2><span class="emote-nghieng-trai">💌</span> 5. Viết Lưu Bút 12A8</h2>
+            <p>Viết vài dòng lưu bút gửi cho K Hiền trước khi khép lại năm học lớp 12 nhé! Hãy tự viết một lời nhắn mang sắc thái riêng của bạn, không chép nguyên văn các ví dụ mẫu bên dưới:</p>
+
+            <div class="goi-y-luu-but">
+                <strong><span class="emote-nghieng-phai">🎧</span> Gợi ý vài ví dụ lời nhắn khác nhau (hãy viết theo cách riêng của bạn):</strong>
+                <ul>
+                    <li><em>Ví dụ 1 (Giai điệu):</em> Chúc K Hiền lúc nào cũng giữ được nhịp sống bình yên, nhẹ nhàng như những bản nhạc cậu yêu thích!</li>
+                    <li><em>Ví dụ 2 (Khối C03):</em> Mong Toán – Văn – Sử năm nay sẽ mỉm cười thật rạng rỡ với Hiền trong kỳ thi sắp tới nhé.</li>
+                    <li><em>Ví dụ 3 (Tình bạn 12A8):</em> Nhớ mãi những giờ ra chơi cùng nghe nhạc và trò chuyện vui vẻ ở lớp 12A8.</li>
+                    <li><em>Ví dụ 4 (Lời chúc tương lai):</em> Chúc Hiền luôn tự tin, nhiều năng lượng tích cực và chạm tới mọi dự định đẹp!</li>
+                </ul>
+            </div>
+
+            <form id="form-luu-but">
+                <p>
+                    <label for="ho-ten"><strong>Họ và tên:</strong></label><br>
+                    <input type="text" id="ho-ten" name="hoTen" placeholder="Nhập tên của bạn..." required>
+                </p>
+
+                <p>
+                    <strong>Bạn là:</strong><br>
+                    <label><input type="radio" name="vaiTro" value="Bạn cùng lớp 12A8" checked> Bạn cùng lớp 12A8</label><br>
+                    <label><input type="radio" name="vaiTro" value="Bạn cùng trường"> Bạn cùng trường</label><br>
+                    <label><input type="radio" name="vaiTro" value="Thầy cô giáo"> Thầy cô giáo</label>
+                </p>
+
+                <p>
+                    <strong>Kỷ niệm nhớ nhất:</strong><br>
+                    <label><input type="checkbox" name="kyNiem" value="Cùng nghe nhạc giờ ra chơi" checked> Cùng nghe nhạc giờ ra chơi</label><br>
+                    <label><input type="checkbox" name="kyNiem" value="Ôn bài khối C03"> Ôn bài khối C03</label><br>
+                    <label><input type="checkbox" name="kyNiem" value="Sinh hoạt lớp 12A8"> Sinh hoạt lớp 12A8</label><br>
+                    <label><input type="checkbox" name="kyNiem" value="Hoạt động ngoại khóa"> Hoạt động ngoại khóa</label>
+                </p>
+
+                <p>
+                    <label for="loi-chuc"><strong>Lời chúc:</strong></label><br>
+                    <select id="loi-chuc" name="loiChuc">
+                        <option value="Chúc K Hiền đạt điểm thật cao khối C03 (Toán - Văn - Sử)!">Chúc K Hiền đạt điểm thật cao khối C03 (Toán - Văn - Sử)!</option>
+                        <option value="Chúc Hiền luôn giữ được sự bình yên, vui tươi như những giai điệu yêu thích!">Chúc Hiền luôn giữ được sự bình yên, vui tươi như những giai điệu yêu thích!</option>
+                        <option value="Chúc Hiền đỗ đúng nguyện vọng mơ ước và giữ mãi kỷ niệm đẹp cùng 12A8!">Chúc Hiền đỗ đúng nguyện vọng mơ ước và giữ mãi kỷ niệm đẹp cùng 12A8!</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="loi-nhan"><strong>Lời nhắn lưu bút:</strong></label><br>
+                    <textarea id="loi-nhan" name="loiNhan" rows="4" placeholder="Viết lời lưu bút của riêng bạn tại đây..." required></textarea>
+                </p>
+
+                <p>
+                    <input type="submit" value="Gửi lưu bút">
+                    <input type="reset" value="Nhập lại">
+                </p>
+            </form>
+
+            <div id="thong-bao-luu-but"></div>
+            <div id="danh-sach-luu-but"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p><span class="emote-nghieng-trai">🎧</span> Bài thực hành Tin học 12 — K Hiền (Lớp 12A8) <span class="emote-nghieng-phai">🎵</span></p>
+    </footer>
+
+    <script>
+        // Đọc tệp ảnh từ thiết bị qua FileReader và hiển thị ngay lên thẻ <img>
+        function chonAnhCucBo(inputElement, idTheImg) {
+            if (inputElement.files && inputElement.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var theImg = document.getElementById(idTheImg);
+                    theImg.src = e.target.result;
+                };
+                reader.readAsDataURL(inputElement.files[0]);
+            }
+        }
+
+        // Danh sách các lời nhắn ví dụ mẫu để kiểm tra không trùng nguyên văn ví dụ hoặc lời đã gửi
+        var danhSachLoiNhanDaCo = [
+            "chúc k hiền lúc nào cũng giữ được nhịp sống bình yên, nhẹ nhàng như những bản nhạc cậu yêu thích!",
+            "mong toán – văn – sử năm nay sẽ mỉm cười thật rạng rỡ với hiền trong kỳ thi sắp tới nhé.",
+            "mong toán - văn - sử năm nay sẽ mỉm cười thật rạng rỡ với hiền trong kỳ thi sắp tới nhé.",
+            "nhớ mãi những giờ ra chơi cùng nghe nhạc và trò chuyện vui vẻ ở lớp 12a8.",
+            "chúc hiền luôn tự tin, nhiều năng lượng tích cực và chạm tới mọi dự định đẹp!"
+        ];
+
+        // Xử lý gửi lưu bút và hiển thị ngay bên dưới biểu mẫu
+        document.getElementById("form-luu-but").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            var hoTen = document.getElementById("ho-ten").value.trim();
+            var vaiTro = document.querySelector('input[name="vaiTro"]:checked').value;
+            var loiChuc = document.getElementById("loi-chuc").value;
+            var loiNhan = document.getElementById("loi-nhan").value.trim();
+            var thongBao = document.getElementById("thong-bao-luu-but");
+
+            var dsKyNiem = [];
+            var cacCheckbox = document.querySelectorAll('input[name="kyNiem"]:checked');
+            for (var i = 0; i < cacCheckbox.length; i++) {
+                dsKyNiem.push(cacCheckbox[i].value);
+            }
+
+            var chuanHoa = loiNhan.toLowerCase().replace(/\s+/g, " ");
+            if (danhSachLoiNhanDaCo.indexOf(chuanHoa) !== -1) {
+                thongBao.textContent = "Lời nhắn này trùng nguyên văn ví dụ mẫu hoặc lời đã gửi! Bạn hãy tự viết một ý khác nhé.";
+                return;
+            }
+
+            thongBao.textContent = "";
+            danhSachLoiNhanDaCo.push(chuanHoa);
+
+            var mucMoi = document.createElement("div");
+            mucMoi.className = "muc-luu-but";
+            mucMoi.innerHTML =
+                "<strong>Đã nhận lưu bút từ " + hoTen + " (" + vaiTro + ")!</strong><br>" +
+                "<strong>Kỷ niệm nhớ nhất:</strong> " + (dsKyNiem.length > 0 ? dsKyNiem.join(", ") : "Không chọn") + "<br>" +
+                "<strong>Lời chúc:</strong> " + loiChuc + "<br>" +
+                "<strong>Lời nhắn lưu bút:</strong> " + loiNhan;
+
+            document.getElementById("danh-sach-luu-but").appendChild(mucMoi);
+            document.getElementById("form-luu-but").reset();
+        });
+    </script>
+
+</body>
+</html>
